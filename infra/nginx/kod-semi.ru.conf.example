@@ -1,0 +1,35 @@
+upstream kod_semi_production {
+    server 127.0.0.1:8080;
+}
+
+upstream kod_semi_staging {
+    server 127.0.0.1:8081;
+}
+
+server {
+    listen 80;
+    server_name kod-semi.ru www.kod-semi.ru;
+
+    location / {
+        proxy_pass http://kod_semi_production;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+
+server {
+    listen 80;
+    server_name test.kod-semi.ru;
+
+    location / {
+        proxy_pass http://kod_semi_staging;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}

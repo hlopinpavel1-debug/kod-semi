@@ -1,0 +1,10 @@
+services:
+  portal:
+    build:
+      context: .
+    container_name: family-psychology-portal-production
+    env_file:
+      - .env.production
+    ports:
+      - "127.0.0.1:8080:80"
+    restart: unless-stopped

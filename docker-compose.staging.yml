@@ -1,0 +1,10 @@
+services:
+  portal:
+    build:
+      context: .
+    container_name: family-psychology-portal-staging
+    env_file:
+      - .env.staging
+    ports:
+      - "127.0.0.1:8081:80"
+    restart: unless-stopped
