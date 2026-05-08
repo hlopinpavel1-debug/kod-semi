@@ -1,5 +1,25 @@
 (function () {
   var config = window.APP_CONFIG || {};
+  var host = window.location.hostname || "localhost";
+  var isLocalHost = host === "localhost" || host === "127.0.0.1";
+  var inferredEnv = isLocalHost
+    ? "local"
+    : host.indexOf("test.") === 0
+      ? "staging"
+      : "production";
+  var inferredSiteUrl = isLocalHost
+    ? "http://localhost:8081"
+    : window.location.origin;
+  var inferredApiBaseUrl = isLocalHost
+    ? "http://localhost:4000"
+    : "https://api-" + host;
+  var mergedConfig = {
+    appEnv: config.appEnv || inferredEnv,
+    siteUrl: config.siteUrl || inferredSiteUrl,
+    apiBaseUrl: config.apiBaseUrl || inferredApiBaseUrl,
+    contactEmail: config.contactEmail || "care@kod-semi.ru",
+    formEndpoint: config.formEndpoint || "#contact"
+  };
   var envPill = document.getElementById("env-pill");
   var emailLink = document.getElementById("email-link");
   var contactLink = document.getElementById("contact-link");
@@ -9,28 +29,28 @@
   var yearLabel = document.getElementById("year-label");
 
   if (envPill) {
-    envPill.textContent = (config.appEnv || "local").toUpperCase();
+    envPill.textContent = mergedConfig.appEnv.toUpperCase();
   }
 
-  if (emailLink && config.contactEmail) {
-    emailLink.href = "mailto:" + config.contactEmail;
-    emailLink.textContent = config.contactEmail;
+  if (emailLink && mergedConfig.contactEmail) {
+    emailLink.href = "mailto:" + mergedConfig.contactEmail;
+    emailLink.textContent = mergedConfig.contactEmail;
   }
 
-  if (siteUrlLabel && config.siteUrl) {
-    siteUrlLabel.textContent = config.siteUrl;
+  if (siteUrlLabel && mergedConfig.siteUrl) {
+    siteUrlLabel.textContent = mergedConfig.siteUrl;
   }
 
-  if (contactLink && config.contactEmail) {
-    contactLink.href = "mailto:" + config.contactEmail;
+  if (contactLink && mergedConfig.contactEmail) {
+    contactLink.href = "mailto:" + mergedConfig.contactEmail;
   }
 
-  if (formLink && config.formEndpoint) {
-    formLink.href = config.formEndpoint;
+  if (formLink && mergedConfig.formEndpoint) {
+    formLink.href = mergedConfig.formEndpoint;
   }
 
-  if (formLinkSecondary && config.formEndpoint) {
-    formLinkSecondary.href = config.formEndpoint;
+  if (formLinkSecondary && mergedConfig.formEndpoint) {
+    formLinkSecondary.href = mergedConfig.formEndpoint;
   }
 
   if (yearLabel) {

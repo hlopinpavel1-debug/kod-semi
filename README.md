@@ -132,6 +132,8 @@ FORM_ENDPOINT=https://test.kod-semi.ru/request
 - `www.kod-semi.ru` already resolves to `178.20.208.107`
 - `test.kod-semi.ru` should point to `178.20.208.107`
 - `kod-semi.ru` currently serves a live site, likely WordPress behind `nginx`
+- the current server uses `HestiaCP` with an existing web user `kodsemi`
+- the active test stand is served directly from `/home/kodsemi/web/test.kod-semi.ru/public_html`
 
 Because the live site already exists on `kod-semi.ru`, the recommended first step is to publish the new portal on `test.kod-semi.ru` and only later switch the main domain.
 
