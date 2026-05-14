@@ -27,6 +27,8 @@
   var formLinkSecondary = document.getElementById("form-link-secondary");
   var siteUrlLabel = document.getElementById("site-url-label");
   var yearLabel = document.getElementById("year-label");
+  var sliderPrevButtons = document.querySelectorAll("[data-slider-prev]");
+  var sliderNextButtons = document.querySelectorAll("[data-slider-next]");
 
   if (envPill) {
     envPill.textContent = mergedConfig.appEnv.toUpperCase();
@@ -56,4 +58,26 @@
   if (yearLabel) {
     yearLabel.textContent = String(new Date().getFullYear());
   }
+
+  function scrollSlider(name, direction) {
+    var slider = document.querySelector('[data-slider="' + name + '"]');
+    if (!slider) {
+      return;
+    }
+
+    var offset = Math.max(slider.clientWidth * 0.82, 280) * direction;
+    slider.scrollBy({ left: offset, behavior: "smooth" });
+  }
+
+  sliderPrevButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      scrollSlider(button.getAttribute("data-slider-prev"), -1);
+    });
+  });
+
+  sliderNextButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      scrollSlider(button.getAttribute("data-slider-next"), 1);
+    });
+  });
 })();

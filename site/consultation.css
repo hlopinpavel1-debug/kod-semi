@@ -1,0 +1,152 @@
+.consultation-page {
+  isolation: isolate;
+}
+
+.consultation-topbar {
+  margin-bottom: 0.5rem;
+}
+
+.consultation-sheet {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 2.2rem;
+  width: min(calc(100% - 2rem), 1120px);
+  margin: 1rem auto 3rem;
+  padding: 2.1rem;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.74), transparent 42%),
+    linear-gradient(135deg, rgba(200, 212, 199, 0.48), rgba(244, 240, 233, 0.92));
+  box-shadow: var(--shadow);
+}
+
+.consultation-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.consultation-portrait-card {
+  width: min(100%, 25rem);
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.consultation-portrait-frame {
+  width: 100%;
+}
+
+.consultation-portrait {
+  min-height: 28rem;
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.72), transparent 28%),
+    linear-gradient(180deg, rgba(232, 238, 229, 0.7), rgba(238, 230, 216, 0.88));
+}
+
+.consultation-portrait img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.consultation-portrait-caption {
+  padding: 1rem 0.4rem 0.3rem;
+}
+
+.consultation-portrait-caption h2 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2rem;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.consultation-portrait-caption p {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+}
+
+.consultation-eyebrow {
+  margin: 0 0 0.7rem;
+  color: var(--accent-strong);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.consultation-copy h1 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.6rem, 4.2vw, 4.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.consultation-text {
+  margin: 1.3rem 0 0;
+  color: var(--text);
+  font-size: 1.08rem;
+  line-height: 1.9;
+}
+
+.consultation-note {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.consultation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+.consultation-button {
+  min-width: 15rem;
+  min-height: 3.5rem;
+  font-weight: 700;
+}
+
+.consultation-support-note {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(125, 157, 130, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.54);
+}
+
+.consultation-support-note p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+@media (max-width: 900px) {
+  .consultation-sheet {
+    grid-template-columns: 1fr;
+    padding: 1.4rem;
+  }
+
+  .consultation-portrait {
+    min-height: 23rem;
+  }
+
+  .consultation-actions {
+    flex-direction: column;
+  }
+
+  .consultation-button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,290 @@
+.practicum-page {
+  isolation: isolate;
+}
+
+.practicum-topbar {
+  margin-bottom: 0.5rem;
+}
+
+.practicum-hero {
+  grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.practicum-eyebrow {
+  margin: 0 0 0.8rem;
+  color: var(--accent-strong);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.practicum-hero-copy h1 {
+  max-width: 12ch;
+}
+
+.practicum-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.practicum-meta {
+  display: inline-grid;
+  gap: 0.22rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(125, 157, 130, 0.24);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.practicum-meta-label {
+  color: var(--muted);
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.practicum-hero-button {
+  min-height: 3.7rem;
+  min-width: 18rem;
+  padding-inline: 2rem;
+  font-weight: 700;
+}
+
+.practicum-hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.practicum-list,
+.practicum-grid,
+.practicum-results,
+.practicum-faq {
+  display: grid;
+  gap: 1rem;
+}
+
+.practicum-faq-heading {
+  min-height: 0;
+}
+
+.practicum-faq-heading h2 {
+  margin: 0;
+  max-width: 32rem;
+}
+
+.practicum-faq-visual {
+  display: none;
+}
+
+.practicum-list-item,
+.practicum-card,
+.practicum-result,
+.practicum-faq-item {
+  padding: 1.35rem 1.45rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.practicum-list-item p,
+.practicum-card p,
+.practicum-result p,
+.practicum-faq-item p,
+.practicum-register-note {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.practicum-calm {
+  margin-top: 1rem;
+  padding: 1.2rem 1.3rem;
+  border: 1px solid rgba(125, 157, 130, 0.18);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.24)),
+    linear-gradient(135deg, rgba(209, 221, 205, 0.78), rgba(234, 240, 228, 0.86));
+}
+
+.practicum-calm p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.practicum-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.practicum-card {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.practicum-step {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.42rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(125, 157, 130, 0.16);
+  color: var(--accent-strong);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.practicum-card h3,
+.practicum-faq-item h3 {
+  margin: 0;
+}
+
+.practicum-format {
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.74), transparent 42%),
+    linear-gradient(135deg, rgba(200, 212, 199, 0.48), rgba(244, 240, 233, 0.92));
+  border: 1px solid var(--line);
+  padding: 2rem;
+}
+
+.practicum-format-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.practicum-format-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  align-items: start;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(125, 157, 130, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.practicum-format-icon {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  color: var(--accent-strong);
+}
+
+.practicum-format-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.practicum-format-item p {
+  margin: 0;
+  line-height: 1.75;
+}
+
+.practicum-results {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.practicum-author-card {
+  width: min(100%, 28rem);
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.practicum-author-photo {
+  border-radius: 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.72), transparent 28%),
+    linear-gradient(180deg, rgba(232, 238, 229, 0.7), rgba(238, 230, 216, 0.88));
+}
+
+.practicum-author-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.practicum-author-card p {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.practicum-hero-author-card {
+  width: min(100%, 24rem);
+}
+
+.practicum-register {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.74), transparent 42%),
+    linear-gradient(135deg, rgba(200, 212, 199, 0.36), rgba(255, 253, 248, 0.94));
+  box-shadow: var(--shadow);
+}
+
+.practicum-register-copy {
+  margin-bottom: 0;
+}
+
+.practicum-register-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.practicum-register-button {
+  min-width: 16rem;
+  min-height: 3.4rem;
+  font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  .practicum-hero,
+  .practicum-author,
+  .practicum-register,
+  .practicum-grid,
+  .practicum-results {
+    grid-template-columns: 1fr;
+  }
+
+  .practicum-register {
+    display: grid;
+  }
+
+  .practicum-register-actions {
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 720px) {
+  .practicum-format {
+    padding: 1.2rem;
+  }
+
+  .practicum-register-button,
+  .practicum-hero-button {
+    width: 100%;
+  }
+}
